@@ -261,8 +261,8 @@ main{position:relative;z-index:1;padding-top:84px;min-height:100vh}
 .figquiz-body{display:grid;grid-template-columns:1.25fr .95fr;gap:26px;align-items:start}
 @media(max-width:900px){.figquiz-body{grid-template-columns:1fr}}
 
-.diagram-card{border-radius:var(--radius);padding:18px;background:radial-gradient(120% 120% at 50% 0%,#0d1120,#080a12);
-  border:1px solid var(--line);box-shadow:var(--shadow-1);overflow:hidden}
+.diagram-card{border-radius:var(--radius);padding:20px;background:#ffffff;
+  border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 80px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.05);overflow:hidden}
 #diagramHost svg{width:100%;height:auto;display:block}
 .diagram-hint{color:var(--ink-dim);font-size:13px;margin-top:12px;text-align:center}
 
@@ -305,22 +305,14 @@ main{position:relative;z-index:1;padding-top:84px;min-height:100vh}
 .reveal-item .ri-desc{color:var(--ink-soft);font-size:14px;line-height:1.55}
 .reveal-btns{display:flex;flex-wrap:wrap;gap:13px;justify-content:center;margin-top:34px}
 
-/* ---------- SVG diagram node styling ---------- */
-.dg-edge{fill:none;stroke:rgba(150,170,210,.4);stroke-width:2.2}
-.dg-edge.ctrl{stroke:rgba(227,193,120,.5);stroke-dasharray:2 7;stroke-linecap:round}
-.dg-edge.thin{stroke:rgba(255,255,255,.16);stroke-width:1.6}
-.dg-node-bg{fill:rgba(255,255,255,.04);stroke:rgba(255,255,255,.16);stroke-width:1.5;transition:.4s ease}
-.dg-container-bg{fill:rgba(95,214,255,.04);stroke:rgba(95,214,255,.22);stroke-width:1.4;stroke-dasharray:5 6}
-.dg-cloud{fill:rgba(155,140,255,.06);stroke:rgba(155,140,255,.22);stroke-width:1.4}
-.dg-num{font-family:"Space Grotesk",monospace;font-weight:700;fill:var(--cyan);text-anchor:middle;dominant-baseline:central}
-.dg-label{font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;fill:#eef1f8;text-anchor:middle;dominant-baseline:central}
-.dg-role{font-family:"Plus Jakarta Sans",sans-serif;fill:var(--ink-dim);text-anchor:middle;dominant-baseline:central}
-.dg-header{font-family:"Space Grotesk",monospace;font-weight:700;fill:var(--gold-2);text-anchor:middle;letter-spacing:2px}
-.dg-node.ok .dg-node-bg{fill:rgba(65,224,163,.14);stroke:rgba(65,224,163,.6)}
-.dg-node.ok .dg-num{fill:var(--emerald)}
-.dg-node.bad .dg-node-bg{fill:rgba(255,107,129,.12);stroke:rgba(255,107,129,.55)}
-.dg-node.bad .dg-num{fill:var(--rose)}
-.dg-node.pulse .dg-node-bg{stroke:var(--cyan);stroke-width:2.4;filter:drop-shadow(0 0 6px rgba(95,214,255,.7))}
+/* ---------- SVG diagram node styling (faithful, on white) ---------- */
+.dg-shape{transition:stroke .3s ease,stroke-width .3s ease,filter .3s ease}
+.dg-node{cursor:pointer}
+.dg-node.ok .dg-shape{stroke:#1f9d5b!important;stroke-width:3.2!important}
+.dg-node.bad .dg-shape{stroke:#e0566c!important;stroke-width:3.2!important}
+.dg-node.ok .dg-badge{stroke:#1f9d5b}
+.dg-node.bad .dg-badge{stroke:#e0566c}
+.dg-node.pulse .dg-shape{stroke:#2f8fe0!important;stroke-width:3.2!important;filter:drop-shadow(0 0 5px rgba(47,143,224,.65))}
 
 /* ---------- mobile answer picker ---------- */
 .picker-overlay{position:fixed;inset:0;z-index:200;background:rgba(4,5,9,.7);backdrop-filter:blur(6px);

@@ -329,6 +329,7 @@
     const host = $("#diagramHost"); host.innerHTML = "";
     const dg = renderDiagram(fig, "exam");
     figState.dg = dg;
+    const card = host.closest(".diagram-card"); if (card) card.style.background = dg.bg || "#fff";
     host.appendChild(dg.svg);
 
     // build match rows
@@ -423,6 +424,7 @@
       const g = rev.nodeEls[id];
       if (g) g.classList.add(verdicts[id] ? "ok" : "bad");
     });
+    const card2 = host.closest(".diagram-card"); if (card2) card2.style.background = rev.bg || "#fff";
     host.appendChild(rev.svg);
     if (hasGSAP) gsap.fromTo(rev.svg, { autoAlpha: 0 }, { autoAlpha: 1, duration: .6 });
 
